@@ -1304,6 +1304,7 @@ and often layers caching on top — without requiring per-provider changes to ap
 | [Helicone](https://github.com/Helicone/helicone) | Self-host / Cloud | OpenAI + Anthropic | Built-in | Fine-grained token analytics | Cost optimization and prompt versioning |
 | [OpenRouter](https://openrouter.ai/) | Managed | 100+ models | — | Per-request | Unified model marketplace, no infra |
 | [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) | Managed (edge) | Major providers | Built-in | Real-time analytics | Edge-deployed, global routing |
+| [helping.io](https://docs.helping.io/gateway/) | Managed | Anthropic, Google, OpenAI | — | Per-response | Apps that need server-managed conversations and per-user memory |
 
 - [LiteLLM](https://github.com/BerriAI/litellm)
   - An OpenAI-compatible proxy and SDK wrapper supporting 100+ LLM providers
@@ -1333,6 +1334,12 @@ and often layers caching on top — without requiring per-provider changes to ap
     caching, rate limiting, and real-time analytics with sub-millisecond routing
     overhead; suitable for globally distributed applications where gateway latency
     is a constraint.
+- [helping.io](https://docs.helping.io/gateway/)
+  <!-- verified: 2026-12-08 -->
+  - A hosted gateway with an Open Responses API that manages each conversation
+    server-side, so a request carries only the new turn, and remembers each end
+    user under an id the app chooses. Fits agentic RAG apps that need conversation
+    state and user memory without running their own store.
 
 **When to Use an LLM Gateway:**
 
